@@ -11,12 +11,11 @@ var POD_TOOLS = [
     ['🎙️','Riverside','Record interviews. Book it in the Podcast calendar first: one interview at a time','https://riverside.fm/dashboard'],
     ['🎨','Canva','Make episode cover art','https://www.canva.com/'],
     ['▶️','YouTube Studio','Upload the video versions','https://studio.youtube.com/'],
-    ['💛','Patreon (The Trove)','Post bonus content for supporters','https://www.patreon.com/TheElderTree']
+    ['💛','The Elder Tree Trove','Post bonus content for supporters','https://www.patreon.com/TheElderTree']
   ]],
   ['Our documents', [
     ['📋','Interviewees list','Check before inviting, so we never double up','https://docs.google.com/document/d/17Z_s1oDMEnR3LSwtoDUD3PYhdZREf63mAK5hGoa7f5w/edit'],
     ['✉️','Guest invitation email','Fill in the guest\'s name, copy and paste into Gmail','https://hq.theeldertree.org/podcast-invitation.html'],
-    ['⏱️','Podcast time sheet','Log your volunteer hours','https://docs.google.com/spreadsheets/d/1D16W-6r9iSfI2HRq-FlLVV4Sms6Zhr2gnHrCao1fNZY/edit'],
     ['🌱','Project plan','Growing the Podcast and the Trove','https://docs.google.com/document/d/1iXzVnZuNVyTHZtDZuNRZCuCWlgPWjuUEHJAWgH2LXGs/edit'],
     ['📊','Podcast overview','April 2025 snapshot','https://drive.google.com/file/d/1G1enxDixFD_MvBf-hIPCTHD-zCqbqkHV/view']
   ]],
@@ -35,10 +34,11 @@ var POD_QR = [
   ['issue01-spring-equinox-2025-podcast.jpg','Spring Equinox 2025','Issue 01']
 ];
 function podQrCard(){
-  return '<div class="card" style="margin-top:16px;border-top:6px solid #e8b04a"><div class="row-between" style="flex-wrap:wrap;gap:8px"><h2 style="margin:0">📊 Quarterly reports</h2><button class="btn" data-podqr="1">Open all reports &rarr;</button></div>'+
+  return '<div class="card" style="margin-top:16px;border-top:6px solid #e8b04a"><div class="row-between" style="flex-wrap:wrap;gap:8px"><h2 style="margin:0">'+podFl()+'Quarterly reports</h2><button class="btn" data-podqr="1">Open all reports &rarr;</button></div>'+
     '<div class="small muted" style="margin-top:4px">Each season our podcast report is shared in the newsletter. Tap a page to see it full size and download it. <b>Next report:</b> Summer Solstice 2026, due early December.</div>'+
     '<div class="pod-qrs">'+POD_QR.map(function(x,i){ return '<a class="pod-qrt" href="https://hq.theeldertree.org/'+x[0]+'" target="_blank" rel="noopener">'+(i===0?'<span class="new">LATEST</span>':'')+'<img loading="lazy" src="https://hq.theeldertree.org/'+x[0]+'" alt="'+esc(x[1])+' podcast report"><b>'+esc(x[1])+'</b><span class="small muted">'+esc(x[2])+' &middot; download</span></a>'; }).join('')+'</div></div>';
 }
+function podFl(n){ n=n||24; return (typeof FLOWER!=='undefined'&&FLOWER)?'<img src="'+FLOWER+'" alt="" class="pod-fl" style="width:'+n+'px;height:'+n+'px">':''; }
 function podSeg(t){
   t = String(t||'').toLowerCase();
   if (/sacred/.test(t)) return 'sacred';
@@ -57,7 +57,7 @@ function podcastStudio(){
   var css = '<style>'+
     '.pod{margin-bottom:18px}'+
     '.pod-hero{background:linear-gradient(135deg,#3b4a5e 0%,#4a5662 55%,#5f8a83 100%);color:#f4f1ea;border-radius:18px;padding:26px 28px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;position:relative;overflow:hidden}'+
-    '.pod-hero:after{content:"🌕";position:absolute;right:-30px;top:-40px;font-size:170px;opacity:.08}'+
+    '.pod-hero:after{content:"";position:absolute;right:-30px;top:-40px;font-size:170px;opacity:.08}'+
     '.pod-hero h2{color:#fff;margin:4px 0 10px;font-size:1.7rem;line-height:1.2}'+
     '.pod-kick{letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;opacity:.85}'+
     '.pod-l{flex:1 1 340px}.pod-r{flex:1 1 300px;display:grid;grid-template-columns:1fr 1fr;gap:10px}'+
@@ -92,6 +92,7 @@ function podcastStudio(){
     '.pod-qrt{position:relative;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;transition:transform .18s}.pod-qrt:hover{transform:translateY(-4px)}'+
     '.pod-qrt img{width:100%;aspect-ratio:910/1287;object-fit:cover;object-position:top;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.14);margin-bottom:4px}'+
     '.pod-qrt .new{position:absolute;top:8px;right:8px;background:#e8b04a;color:#3b2f10;font-size:.7rem;font-weight:700;border-radius:999px;padding:2px 8px}'+
+    '.pod-fl{display:inline-block;vertical-align:-4px;margin-right:8px;object-fit:contain}'+
     '.pod h3{margin:14px 0 8px;font-size:1rem;color:#71908b;letter-spacing:.04em}'+
     '</style>';
   var segs = POD_SEGS.map(function(s){
@@ -100,13 +101,13 @@ function podcastStudio(){
   var chips = [['all','All','#4a5662']].concat(POD_SEGS.map(function(s){ return [s.k,s.name,s.col]; })).concat([['self','Self Care with Herbs (past)',POD_PAST.col],['other','Specials','#7a8088']])
     .map(function(c,i){ return '<button class="pod-chip'+(i===0?' on':'')+'" data-podchip="'+c[0]+'" style="--c:'+c[2]+'">'+esc(c[1])+'</button>'; }).join('');
   var tools = POD_TOOLS.map(function(g){
-    return '<h3>'+esc(g[0])+'</h3><div class="pod-tools">'+g[1].map(function(x){ return '<a class="pod-tool" href="'+x[3]+'" target="_blank" rel="noopener"><span class="i">'+x[0]+'</span><span><b>'+esc(x[1])+'</b><span class="small muted">'+esc(x[2])+'</span></span></a>'; }).join('')+'</div>';
+    return '<h3>'+esc(g[0])+'</h3><div class="pod-tools">'+g[1].map(function(x){ return '<a class="pod-tool" href="'+x[3]+'" target="_blank" rel="noopener"><span class="i">'+podFl(26)+'</span><span><b>'+esc(x[1])+'</b><span class="small muted">'+esc(x[2])+'</span></span></a>'; }).join('')+'</div>';
   }).join('');
   return '<div class="pod">'+css+
-    '<div class="pod-hero"><div class="pod-l"><div class="pod-kick">🎙️ The Elder Tree Podcast</div>'+
+    '<div class="pod-hero"><div class="pod-l"><div class="pod-kick">'+podFl(18)+' The Elder Tree Podcast</div>'+
       '<h2>Putting the medicine in the hands of the people, one conversation at a time</h2>'+
       '<div>Three segments, each with its own moon phase. Conversations with herbalists, growers, makers and plant people from around Australia.</div>'+
-      '<div class="pod-listen"><a href="https://open.spotify.com/show/7eyB8QtXojvQEbVGBmZHYC" target="_blank" rel="noopener">Spotify</a><a href="https://podcasts.apple.com/au/podcast/the-elder-tree-podcast/id1646328719" target="_blank" rel="noopener">Apple Podcasts</a><a href="https://www.youtube.com/@theeldertreeaustralia/podcasts" target="_blank" rel="noopener">YouTube</a><a href="https://www.patreon.com/TheElderTree" target="_blank" rel="noopener">The Trove</a><a href="https://www.theeldertree.org/podcast" target="_blank" rel="noopener">Our website</a></div>'+
+      '<div class="pod-listen"><a href="https://open.spotify.com/show/7eyB8QtXojvQEbVGBmZHYC" target="_blank" rel="noopener">Spotify</a><a href="https://podcasts.apple.com/au/podcast/the-elder-tree-podcast/id1646328719" target="_blank" rel="noopener">Apple Podcasts</a><a href="https://www.youtube.com/@theeldertreeaustralia/podcasts" target="_blank" rel="noopener">YouTube</a><a href="https://www.patreon.com/TheElderTree" target="_blank" rel="noopener">The Elder Tree Trove</a><a href="https://www.theeldertree.org/podcast" target="_blank" rel="noopener">Our website</a></div>'+
       '<div class="pod-latest" id="podlatest"></div></div>'+
       '<div class="pod-r">'+
         '<div class="pod-stat"><b data-podnum="200" id="podeps">200</b><span>episodes</span></div>'+
@@ -116,19 +117,19 @@ function podcastStudio(){
       '</div></div>'+
     podQrCard()+
     '<div class="pod-2">'+
-      '<div class="card"><h2>🌙 Our segments</h2><div class="small muted">Tap a segment to see its episodes.</div>'+segs+
+      '<div class="card"><h2>'+podFl()+'Our segments</h2><div class="small muted">Tap a segment to see its episodes.</div>'+segs+
         '<div class="small muted" style="margin-top:8px"><em>Past segment:</em> Self Care with Herbs with Jessyca Bosscha. Thank you, Jess.</div></div>'+
-      '<div class="card"><h2>▶️ Listen now</h2><iframe style="border-radius:12px;border:0;width:100%" src="https://open.spotify.com/embed/show/7eyB8QtXojvQEbVGBmZHYC?theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>'+
+      '<div class="card"><h2>'+podFl()+'Listen now</h2><iframe style="border-radius:12px;border:0;width:100%" src="https://open.spotify.com/embed/show/7eyB8QtXojvQEbVGBmZHYC?theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>'+
     '</div>'+
-    '<div class="pod-book"><div><b>📅 Recording on Riverside? Book it in the calendar first.</b><br><span class="small">We share one Riverside account, so only one interview can happen at a time. Add every planned interview (and its tech check) to the Podcast calendar so nobody double-books.</span></div><button class="btn" id="podbook">+ Book an interview</button></div>'+
-    '<div class="card" style="margin-top:16px"><h2>🧰 Team toolkit</h2><div class="small muted">Everything the Podcast team uses, in one place. 🔑 Logins are kept in our Padlet for now (we are revising how we store private data). Ask Tatiana if you need access.</div>'+tools+'</div>'+
+    '<div class="pod-book"><div><b>Recording on Riverside? Book it in the calendar first.</b><br><span class="small">We share one Riverside account, so only one interview can happen at a time. Add every planned interview (and its tech check) to the Podcast calendar so nobody double-books.</span></div><button class="btn" id="podbook">+ Book an interview</button></div>'+
+    '<div class="card" style="margin-top:16px"><h2>'+podFl()+'Team toolkit</h2><div class="small muted">Everything the Podcast team uses, in one place. Logins are kept in our Padlet for now (we are revising how we store private data). Ask Tatiana if you need access.</div>'+tools+'</div>'+
   '</div>';
 }
 function podcastLibrary(){
   var chips = [['all','All','#4a5662']].concat(POD_SEGS.map(function(s){ return [s.k,s.name,s.col]; })).concat([['self','Self Care with Herbs (past)',POD_PAST.col],['other','Specials','#7a8088']])
     .map(function(c,i){ return '<button class="pod-chip'+(i===0?' on':'')+'" data-podchip="'+c[0]+'" style="--c:'+c[2]+'">'+esc(c[1])+'</button>'; }).join('');
   return '<div class="pod">'+
-    '<div class="card" style="margin-top:16px" id="podlib"><div class="row-between" style="flex-wrap:wrap;gap:8px"><h2 style="margin:0">🎧 Episode library</h2><input id="podq" type="search" placeholder="Search guests and topics" style="max-width:260px"></div>'+
+    '<div class="card" style="margin-top:16px" id="podlib"><div class="row-between" style="flex-wrap:wrap;gap:8px"><h2 style="margin:0">'+podFl()+'Episode library</h2><input id="podq" type="search" placeholder="Search guests and topics" style="max-width:260px"></div>'+
       '<div class="pod-chips">'+chips+'</div><div class="pod-wall" id="podwall"><div class="empty small">Loading episodes…</div></div>'+
       '<div style="text-align:center;margin-top:12px"><button class="btn ghost" id="podmore" style="display:none">Show more episodes</button></div></div>'+'</div>';
 }
@@ -170,7 +171,7 @@ function wirePodcast(m){
       var c=$('[data-podcount="'+s.k+'"]',m); if(c) c.textContent = mine.length ? (mine.length+' recent episodes · latest '+podDays(mine[0].d)) : '';
       var im=$('[data-podimg="'+s.k+'"]',m); if(im && mine[0] && mine[0].img){ im.src=mine[0].img; im.style.display=''; }
     });
-    var L=$('#podlatest',m); if(L && eps[0]) L.innerHTML = '✨ Latest: <a href="'+esc(eps[0].l)+'" target="_blank" rel="noopener">'+esc(eps[0].t)+'</a> · '+esc(podDays(eps[0].d));
+    var L=$('#podlatest',m); if(L && eps[0]) L.innerHTML = 'Latest: <a href="'+esc(eps[0].l)+'" target="_blank" rel="noopener">'+esc(eps[0].t)+'</a> · '+esc(podDays(eps[0].d));
     draw();
   }
   if (S.podFeed) fill();
