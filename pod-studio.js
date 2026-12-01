@@ -27,6 +27,18 @@ var POD_TOOLS = [
     ['🌳','Our website','theeldertree.org/podcast','https://www.theeldertree.org/podcast']
   ]]
 ];
+var POD_QR = [
+  ['issue05-spring-equinox-2026-podcast.jpg','Spring Equinox 2026','Issue 05'],
+  ['issue04-winter-solstice-2026-podcast.jpg','Winter Solstice 2026','Issue 04'],
+  ['issue03-autumn-equinox-2026-podcast.jpg','Autumn Equinox 2026','Issue 03'],
+  ['issue02-summer-solstice-2025-podcast.jpg','Summer Solstice 2025','Issue 02'],
+  ['issue01-spring-equinox-2025-podcast.jpg','Spring Equinox 2025','Issue 01']
+];
+function podQrCard(){
+  return '<div class="card" style="margin-top:16px;border-top:6px solid #e8b04a"><div class="row-between" style="flex-wrap:wrap;gap:8px"><h2 style="margin:0">📊 Quarterly reports</h2><button class="btn" data-podqr="1">Open all reports &rarr;</button></div>'+
+    '<div class="small muted" style="margin-top:4px">Each season our podcast report is shared in the newsletter. Tap a page to see it full size and download it. <b>Next report:</b> Summer Solstice 2026, due early December.</div>'+
+    '<div class="pod-qrs">'+POD_QR.map(function(x,i){ return '<a class="pod-qrt" href="https://hq.theeldertree.org/'+x[0]+'" target="_blank" rel="noopener">'+(i===0?'<span class="new">LATEST</span>':'')+'<img loading="lazy" src="https://hq.theeldertree.org/'+x[0]+'" alt="'+esc(x[1])+' podcast report"><b>'+esc(x[1])+'</b><span class="small muted">'+esc(x[2])+' &middot; download</span></a>'; }).join('')+'</div></div>';
+}
 function podSeg(t){
   t = String(t||'').toLowerCase();
   if (/sacred/.test(t)) return 'sacred';
@@ -76,6 +88,10 @@ function podcastStudio(){
     '.pod-tool{display:flex;gap:10px;align-items:flex-start;border:1px solid #e3e1da;border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;background:#fff;transition:background .15s,transform .15s}'+
     '.pod-tool:hover{background:#f6f4ee;transform:translateY(-2px)}.pod-tool .i{font-size:1.4rem}.pod-tool b{display:block}'+
     '.pod-book{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fbf3df;border:1px solid #ecd9a6;border-radius:14px;padding:14px 18px;margin-top:16px}'+
+    '.pod-qrs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:14px}@media(max-width:900px){.pod-qrs{grid-template-columns:repeat(2,minmax(0,1fr))}}'+
+    '.pod-qrt{position:relative;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;transition:transform .18s}.pod-qrt:hover{transform:translateY(-4px)}'+
+    '.pod-qrt img{width:100%;aspect-ratio:910/1287;object-fit:cover;object-position:top;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.14);margin-bottom:4px}'+
+    '.pod-qrt .new{position:absolute;top:8px;right:8px;background:#e8b04a;color:#3b2f10;font-size:.7rem;font-weight:700;border-radius:999px;padding:2px 8px}'+
     '.pod h3{margin:14px 0 8px;font-size:1rem;color:#71908b;letter-spacing:.04em}'+
     '</style>';
   var segs = POD_SEGS.map(function(s){
@@ -98,6 +114,7 @@ function podcastStudio(){
         '<div class="pod-stat"><b data-podnum="100" data-plus="1">100+</b><span>guest interviews</span></div>'+
         '<div class="pod-stat"><b data-podnum="2000" data-plus="1">2,000+</b><span>Spotify followers</span></div>'+
       '</div></div>'+
+    podQrCard()+
     '<div class="pod-2">'+
       '<div class="card"><h2>🌙 Our segments</h2><div class="small muted">Tap a segment to see its episodes.</div>'+segs+
         '<div class="small muted" style="margin-top:8px"><em>Past segment:</em> Self Care with Herbs with Jessyca Bosscha. Thank you, Jess.</div></div>'+
@@ -142,6 +159,7 @@ function wirePodcast(m){
   $$('[data-podseg]',m).forEach(function(c){ c.onclick=function(){ setSeg(st.seg===c.dataset.podseg?'all':c.dataset.podseg); var lib=$('#podlib',m); if(lib) lib.scrollIntoView({behavior:'smooth',block:'start'}); }; });
   var q=$('#podq',m); if(q) q.oninput=function(){ st.q=q.value.trim().toLowerCase(); st.n=24; draw(); };
   var more=$('#podmore',m); if(more) more.onclick=function(){ st.n+=24; draw(); };
+  $$('[data-podqr]',m).forEach(function(b){ b.onclick=function(){ var q=((S.data&&S.data.pages)||[]).filter(function(p){ return p.title==='Quarterly Reports: Podcast'; })[0]; if(q){ go('pages'); S.page=q.id; render(); window.scrollTo(0,0); } }; });
   var bk=$('#podbook',m); if(bk) bk.onclick=function(){ openRecord('events',{teams:'Podcast',title:'Riverside interview: ',calendarSync:'TRUE',__new:true}); };
   function fill(){
     var eps = S.podFeed.eps;
