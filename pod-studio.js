@@ -104,13 +104,19 @@ function podcastStudio(){
       '<div class="card"><h2>▶️ Listen now</h2><iframe style="border-radius:12px;border:0;width:100%" src="https://open.spotify.com/embed/show/7eyB8QtXojvQEbVGBmZHYC?theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>'+
     '</div>'+
     '<div class="pod-book"><div><b>📅 Recording on Riverside? Book it in the calendar first.</b><br><span class="small">We share one Riverside account, so only one interview can happen at a time. Add every planned interview (and its tech check) to the Podcast calendar so nobody double-books.</span></div><button class="btn" id="podbook">+ Book an interview</button></div>'+
-    '<div class="card" style="margin-top:16px" id="podlib"><div class="row-between" style="flex-wrap:wrap;gap:8px"><h2 style="margin:0">🎧 Episode library</h2><input id="podq" type="search" placeholder="Search guests and topics" style="max-width:260px"></div>'+
-      '<div class="pod-chips">'+chips+'</div><div class="pod-wall" id="podwall"><div class="empty small">Loading episodes…</div></div>'+
-      '<div style="text-align:center;margin-top:12px"><button class="btn ghost" id="podmore" style="display:none">Show more episodes</button></div></div>'+
     '<div class="card" style="margin-top:16px"><h2>🧰 Team toolkit</h2><div class="small muted">Everything the Podcast team uses, in one place. 🔑 Logins are kept in our Padlet for now (we are revising how we store private data). Ask Tatiana if you need access.</div>'+tools+'</div>'+
   '</div>';
 }
+function podcastLibrary(){
+  var chips = [['all','All','#4a5662']].concat(POD_SEGS.map(function(s){ return [s.k,s.name,s.col]; })).concat([['self','Self Care with Herbs (past)',POD_PAST.col],['other','Specials','#7a8088']])
+    .map(function(c,i){ return '<button class="pod-chip'+(i===0?' on':'')+'" data-podchip="'+c[0]+'" style="--c:'+c[2]+'">'+esc(c[1])+'</button>'; }).join('');
+  return '<div class="pod">'+
+    '<div class="card" style="margin-top:16px" id="podlib"><div class="row-between" style="flex-wrap:wrap;gap:8px"><h2 style="margin:0">🎧 Episode library</h2><input id="podq" type="search" placeholder="Search guests and topics" style="max-width:260px"></div>'+
+      '<div class="pod-chips">'+chips+'</div><div class="pod-wall" id="podwall"><div class="empty small">Loading episodes…</div></div>'+
+      '<div style="text-align:center;margin-top:12px"><button class="btn ghost" id="podmore" style="display:none">Show more episodes</button></div></div>'+'</div>';
+}
 function wirePodcast(m){
+  if(!$('#podlib',m)) m.insertAdjacentHTML('beforeend', podcastLibrary());
   var st = { seg:'all', q:'', n:24 };
   $$('[data-podnum]',m).forEach(function(el){
     var target = +el.dataset.podnum, plus = el.dataset.plus ? '+' : '', t0 = null;
