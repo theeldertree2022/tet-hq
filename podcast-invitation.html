@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guest invitation · The Elder Tree Podcast</title>
+<style>
+  body{margin:0;background:#eeece6;font-family:Georgia,'Times New Roman',serif;color:#3d4650}
+  .tool{max-width:760px;margin:0 auto;padding:22px 18px 8px}
+  .tool h1{font-weight:normal;color:#4a5662;margin:0 0 4px;font-size:28px}
+  .tool p{margin:4px 0 14px;color:#6b737c}
+  .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .fields label{display:flex;flex-direction:column;font-size:13px;color:#71908b;gap:4px;letter-spacing:.03em}
+  .fields input,.fields select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid #d9d6cc;border-radius:8px;color:#3d4650;background:#fff}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+  .btns button{font:inherit;font-size:15px;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#4a5662;color:#fff}
+  .btns button.ghost{background:#fff;color:#4a5662;border:1px solid #4a5662}
+  .ok{color:#5f8a83;font-size:14px;align-self:center;min-height:1em}
+  .tips{font-size:14px;color:#6b737c;margin:10px 0 0}
+  .preview{max-width:760px;margin:10px auto 40px;padding:0 18px}
+  .ph{background:#fbf3df;border-radius:4px;padding:0 3px;color:#8a6a1c}
+</style></head><body>
+<div class="tool">
+  <h1>🎙️ Guest invitation email</h1>
+  <p>Fill in the boxes, check the email below, then tap <b>Copy email</b> and paste it into a new Gmail message from your TET email. Remember to cc info@theeldertree.org.</p>
+  <div class="fields">
+    <label>Guest's first name<input id="guest" placeholder="e.g. Cath"></label>
+    <label>Your name<input id="me" placeholder="e.g. Tonielle"></label>
+    <label>Your segment<select id="seg"></select></label>
+    <label>A few words on why them (optional)<input id="why" placeholder="e.g. your work with native bush medicine"></label>
+  </div>
+  <div class="btns"><button id="copy">📋 Copy email</button><button class="ghost" id="copysub">Copy subject line</button><span class="ok" id="ok"></span></div>
+  <div class="tips">Before you confirm a time: book the interview in the Podcast calendar in TET HQ. We share one Riverside account, so only one interview can happen at a time. And add your guest to the <a href="https://docs.google.com/document/d/17Z_s1oDMEnR3LSwtoDUD3PYhdZREf63mAK5hGoa7f5w/edit" target="_blank">Interviewees list</a>.</div>
+</div>
+<div class="preview"><div id="email"></div></div>
+<script>
+var SEGS={
+  edu:{name:'Herbal Education',moon:'🌑',phase:'New Moon',col:'#5f8a83',hosts:'Tatiana Dawn and Cat Green',
+    about:'conversations about herbal medicine education in Australia, with herbalists, growers, makers and teachers. We explore how people learn, practise and share herbal medicine, and what it takes to keep this knowledge alive and accessible.',
+    url:'https://www.theeldertree.org/herbal-education'},
+  perma:{name:'Permaculture Herbalism',moon:'🌓',phase:'Waxing Quarter',col:'#a4626c',hosts:'Tonielle Christensen and Taj Scicluna',
+    about:'holistic ways of bringing healing plants into our homes, gardens and communities. Together with our guests we explore the art and science of permaculture, and how plants and people can thrive together.',
+    url:'https://www.theeldertree.org/permaculture-herbalism'},
+  sacred:{name:'Sacred Herbalism',moon:'🌕',phase:'Full Moon',col:'#3b4a5e',hosts:'Stephanie Hazel',
+    about:'the spirit, ceremony and deep relationship between people and plants. These conversations honour the ancestral, mythic and spiritual threads of herbal medicine.',
+    url:'https://www.theeldertree.org/sacred-herbalism'}
+};
+var sel=document.getElementById('seg');
+Object.keys(SEGS).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=SEGS[k].moon+' '+SEGS[k].name; sel.appendChild(o); });
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function v(id,ph,forCopy){ var x=document.getElementById(id).value.trim(); return x?esc(x):(forCopy?'['+ph+']':'<span class="ph">['+ph+']</span>'); }
+function subject(){ var g=document.getElementById('guest').value.trim(); return 'An invitation to be a guest on The Elder Tree Podcast'+(g?' ('+g+')':''); }
+function build(forCopy){
+  var s=SEGS[sel.value], g=v('guest','Guest name',forCopy), me=v('me','Your name',forCopy), why=document.getElementById('why').value.trim();
+  var F='font-family:Georgia,\'Times New Roman\',serif;';
+  var P='margin:0 0 14px;font-size:16px;line-height:1.6;color:#3d4650;'+F;
+  var H='margin:26px 0 10px;font-size:20px;font-weight:normal;color:'+s.col+';'+F;
+  var A='color:'+s.col+';';
+  var li=function(t){ return '<tr><td valign="top" style="padding:0 10px 8px 0;font-size:16px;color:'+s.col+';'+F+'">✿</td><td style="padding:0 0 8px;font-size:16px;line-height:1.55;color:#3d4650;'+F+'">'+t+'</td></tr>'; };
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f4ee;'+F+'"><tr><td align="center" style="padding:24px 12px">'+
+  '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden">'+
+  '<tr><td style="background:#3b4a5e;background:linear-gradient(135deg,#3b4a5e,#4a5662 60%,'+s.col+');padding:28px 30px;color:#f4f1ea;'+F+'">'+
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'+
+    '<td width="120" valign="middle"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/cc/e4/66/cce466d2-67d1-86d5-219d-03f88680ade5/mza_15890914972673276005.jpg/600x600bb.jpg" width="110" height="110" alt="The Elder Tree Podcast" style="display:block;border-radius:10px;border:3px solid #f4f1ea"></td>'+
+    '<td valign="middle" style="padding-left:18px;'+F+'"><div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#d9e3df">'+s.moon+' '+esc(s.name)+' segment</div>'+
+    '<div style="font-size:26px;line-height:1.2;color:#ffffff;margin-top:6px">You\'re invited onto The Elder Tree Podcast</div></td></tr></table></td></tr>'+
+  '<tr><td style="padding:30px 30px 10px">'+
+    '<p style="'+P+'">Dear '+g+',</p>'+
+    '<p style="'+P+'">My name is '+me+', and I present the <a href="'+s.url+'" style="'+A+'">'+esc(s.name)+'</a> segment on <a href="https://www.theeldertree.org/podcast" style="'+A+'">The Elder Tree Podcast</a>. I would love to interview you'+(why?', and to talk about '+esc(why):'')+'. This email shares a little about us, what the conversation would look like, and the practical details.</p>'+
+    '<h2 style="'+H+'">About the segment</h2>'+
+    '<p style="'+P+'">'+esc(s.name)+' is our '+s.phase.toLowerCase()+' segment, hosted by '+esc(s.hosts)+'. It shares '+s.about+'</p>'+
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 18px"><tr>'+
+      '<td align="center" style="background:#f6f4ee;border-radius:10px;padding:14px 6px;'+F+'"><div style="font-size:24px;color:'+s.col+'">200</div><div style="font-size:13px;color:#6b737c">episodes</div></td><td width="8"></td>'+
+      '<td align="center" style="background:#f6f4ee;border-radius:10px;padding:14px 6px;'+F+'"><div style="font-size:24px;color:'+s.col+'">66,000+</div><div style="font-size:13px;color:#6b737c">listens</div></td><td width="8"></td>'+
+      '<td align="center" style="background:#f6f4ee;border-radius:10px;padding:14px 6px;'+F+'"><div style="font-size:24px;color:'+s.col+'">Top 25%</div><div style="font-size:13px;color:#6b737c">of podcasts globally</div></td>'+
+    '</tr></table>'+
+    '<h2 style="'+H+'">About The Elder Tree</h2>'+
+    '<p style="'+P+'"><a href="https://www.theeldertree.org" style="'+A+'">The Elder Tree</a> is a registered not-for-profit putting the medicine in the hands of the people. We are based at the SEED Northern Rivers Eco Hub in Mullumbimby, where we tend our <a href="https://www.theeldertree.org/garden" style="'+A+'">Educational Medicine Garden</a>, run workshops and events, and share free herbal education. The podcast is one of the ways we build a strong, connected community of herbalists and plant people around Australia.</p>'+
+    '<h2 style="'+H+'">What we\'d love from you</h2>'+
+    '<table role="presentation" cellpadding="0" cellspacing="0">'+
+      li('<b>A short bio</b>, two or three sentences, in the words you\'d like listeners to know you by.')+
+      li('<b>Your links</b>: website, Instagram, Facebook and anything else you\'d like us to share in the show notes.')+
+      li('<b>A square photo</b> of you (1080 x 1080 px). We\'ll make it into your episode artwork.')+
+      li('<b>Help us share it.</b> When your episode is out, please share it with your community and use <b>#theeldertreepodcast</b>, so we can find and share each other\'s posts.')+
+    '</table>'+
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0"><tr><td style="background:#fbf3df;border-left:5px solid #e8b04a;border-radius:10px;padding:16px 18px;'+F+'">'+
+      '<div style="font-size:18px;color:#7a5a12;margin-bottom:6px">💛 An optional gift for The Elder Tree Trove</div>'+
+      '<div style="font-size:15px;line-height:1.6;color:#3d4650"><a href="https://www.patreon.com/TheElderTree" style="color:#7a5a12">The Elder Tree Trove</a> is our Patreon, a treasure trove of wisdom where, for $8 a month, listeners stay connected with the herbalists, healers and permaculturists we interview. It also helps fund our work. If you\'d like to, you\'re warmly invited to share something with our Trove members: an e-book, a tutorial, course material, or a discount code for your offerings. There\'s absolutely no expectation.</div>'+
+    '</td></tr></table>'+
+    '<h2 style="'+H+'">The practical details</h2>'+
+    '<table role="presentation" cellpadding="0" cellspacing="0">'+
+      li('<b>Where:</b> online, on <a href="https://riverside.fm" style="'+A+'">Riverside</a>. It runs in your browser, so please have the latest version of Chrome.')+
+      li('<b>How long:</b> about 40 to 60 minutes of conversation, plus 10 minutes before to settle in and 10 minutes after while the audio finishes uploading.')+
+      li('<b>Your setup:</b> a good microphone, headphones, and a quiet space without background noise.')+
+      li('<b>A quick tech check:</b> we\'ll connect for 10 minutes a day or two before, to test our sound and set our intentions together.')+
+      li('<b>Timing:</b> please reply with two or three dates and times that suit you, and I\'ll lock one in.')+
+    '</table>'+
+    '<p style="'+P+'margin-top:18px">You\'re very welcome to listen to a few episodes first, on <a href="https://open.spotify.com/show/7eyB8QtXojvQEbVGBmZHYC" style="'+A+'">Spotify</a>, <a href="https://podcasts.apple.com/au/podcast/the-elder-tree-podcast/id1646328719" style="'+A+'">Apple Podcasts</a> or <a href="https://www.youtube.com/@theeldertreeaustralia/podcasts" style="'+A+'">YouTube</a>. And please reach out with any questions at all.</p>'+
+    '<p style="'+P+'">I really hope you can join us.</p>'+
+    '<p style="'+P+'">With love,<br>'+me+'<br><span style="color:#71908b">'+esc(s.name)+' · The Elder Tree Podcast</span></p>'+
+  '</td></tr>'+
+  '<tr><td style="background:#f6f4ee;padding:16px 30px;text-align:center;font-size:13px;color:#7a8088;'+F+'">'+
+    '<a href="https://www.theeldertree.org" style="color:#4a5662">theeldertree.org</a> · <a href="https://www.instagram.com/the.elder.tree" style="color:#4a5662">Instagram</a> · <a href="https://www.facebook.com/TheElderTreeHealingAndLearning" style="color:#4a5662">Facebook</a> · <a href="https://www.patreon.com/TheElderTree" style="color:#4a5662">The Trove</a><br>Putting the Medicine in the Hands of the People</td></tr>'+
+  '</table></td></tr></table>';
+}
+function render(){ document.getElementById('email').innerHTML=build(false); }
+['guest','me','why'].forEach(function(id){ document.getElementById(id).addEventListener('input',render); });
+sel.addEventListener('change',render);
+function flash(t){ var o=document.getElementById('ok'); o.textContent=t; setTimeout(function(){o.textContent='';},3000); }
+function copyHtml(html,text){
+  try{
+    if(navigator.clipboard && window.ClipboardItem){
+      return navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);
+    }
+  }catch(e){}
+  return new Promise(function(res,rej){
+    var d=document.createElement('div'); d.innerHTML=html; d.style.position='fixed'; d.style.left='-9999px'; document.body.appendChild(d);
+    var r=document.createRange(); r.selectNodeContents(d); var s=getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok=document.execCommand('copy'); s.removeAllRanges(); d.remove(); ok?res():rej();
+  });
+}
+document.getElementById('copy').onclick=function(){
+  var html=build(true), tmp=document.createElement('div'); tmp.innerHTML=html;
+  copyHtml(html,tmp.innerText).then(function(){ flash('Copied! Paste it into a new Gmail message.'); },function(){ flash('Could not copy. Select the email below and copy it.'); });
+};
+document.getElementById('copysub').onclick=function(){
+  var t=subject(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ flash('Subject copied.'); },function(){ flash(t); });
+};
+render();
+</script>
+</body></html>

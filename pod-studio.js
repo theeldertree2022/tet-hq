@@ -7,7 +7,7 @@ var POD_SEGS = [
 var POD_PAST = { k:'self', name:'Self Care with Herbs', who:'Jessyca Bosscha', col:'#c9a94a' };
 var POD_TOOLS = [
   ['Make an episode', [
-    ['🎛️','Spotify for Podcasters','Upload, schedule and publish episodes, and see our stats','https://creators.spotify.com/'],
+    ['🎛️','Spotify for Creators','Upload, schedule and publish episodes, and see our stats','https://creators.spotify.com/'],
     ['🎙️','Riverside','Record interviews. Book it in the Podcast calendar first: one interview at a time','https://riverside.fm/dashboard'],
     ['🎨','Canva','Make episode cover art','https://www.canva.com/'],
     ['▶️','YouTube Studio','Upload the video versions','https://studio.youtube.com/'],
@@ -15,7 +15,7 @@ var POD_TOOLS = [
   ]],
   ['Our documents', [
     ['📋','Interviewees list','Check before inviting, so we never double up','https://docs.google.com/document/d/17Z_s1oDMEnR3LSwtoDUD3PYhdZREf63mAK5hGoa7f5w/edit'],
-    ['✉️','Guest invitation template','Copy it, then send from your TET email','https://docs.google.com/document/d/1Sw0LRqOMM-7vb-LOhtfjs2vmvkczCTAJW_HqzChqrFg/edit'],
+    ['✉️','Guest invitation email','Fill in the guest\'s name, copy and paste into Gmail','https://hq.theeldertree.org/podcast-invitation.html'],
     ['⏱️','Podcast time sheet','Log your volunteer hours','https://docs.google.com/spreadsheets/d/1D16W-6r9iSfI2HRq-FlLVV4Sms6Zhr2gnHrCao1fNZY/edit'],
     ['🌱','Project plan','Growing the Podcast and the Trove','https://docs.google.com/document/d/1iXzVnZuNVyTHZtDZuNRZCuCWlgPWjuUEHJAWgH2LXGs/edit'],
     ['📊','Podcast overview','April 2025 snapshot','https://drive.google.com/file/d/1G1enxDixFD_MvBf-hIPCTHD-zCqbqkHV/view']
@@ -61,7 +61,7 @@ function podcastStudio(){
     '.pod-seg:hover,.pod-seg.on{box-shadow:0 4px 14px rgba(0,0,0,.08);transform:translateY(-1px)}'+
     '.pod-seg.on{background:#f6f4ee}'+
     '.pod-seg .m{font-size:1.8rem;line-height:1}.pod-seg .n{font-weight:600;color:var(--c)}'+
-    '.pod-seg img{width:54px;height:54px;border-radius:8px;object-fit:cover;margin-left:auto;flex:none}'+
+    '.pod-seg img{width:84px;height:84px;border-radius:8px;object-fit:cover;margin-left:auto;flex:none}'+
     '.pod-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}'+
     '.pod-chip{border:1px solid #d9d6cc;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.9rem}'+
     '.pod-chip.on{background:var(--c,#4a5662);border-color:var(--c,#4a5662);color:#fff}'+
@@ -90,7 +90,7 @@ function podcastStudio(){
     '<div class="pod-hero"><div class="pod-l"><div class="pod-kick">🎙️ The Elder Tree Podcast</div>'+
       '<h2>Putting the medicine in the hands of the people, one conversation at a time</h2>'+
       '<div>Three segments, each with its own moon phase. Conversations with herbalists, growers, makers and plant people from around Australia.</div>'+
-      '<div class="pod-listen"><a href="https://open.spotify.com/show/7eyB8QtXojvQEbVGBmZHYC" target="_blank" rel="noopener">Spotify</a><a href="https://podcasts.apple.com/au/podcast/the-elder-tree-podcast/id1646328719" target="_blank" rel="noopener">Apple Podcasts</a><a href="https://www.youtube.com/@theeldertreeaustralia/podcasts" target="_blank" rel="noopener">YouTube</a><a href="https://www.patreon.com/TheElderTree" target="_blank" rel="noopener">The Trove</a></div>'+
+      '<div class="pod-listen"><a href="https://open.spotify.com/show/7eyB8QtXojvQEbVGBmZHYC" target="_blank" rel="noopener">Spotify</a><a href="https://podcasts.apple.com/au/podcast/the-elder-tree-podcast/id1646328719" target="_blank" rel="noopener">Apple Podcasts</a><a href="https://www.youtube.com/@theeldertreeaustralia/podcasts" target="_blank" rel="noopener">YouTube</a><a href="https://www.patreon.com/TheElderTree" target="_blank" rel="noopener">The Trove</a><a href="https://www.theeldertree.org/podcast" target="_blank" rel="noopener">Our website</a></div>'+
       '<div class="pod-latest" id="podlatest"></div></div>'+
       '<div class="pod-r">'+
         '<div class="pod-stat"><b data-podnum="200" id="podeps">200</b><span>episodes</span></div>'+
